@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Barber+ — Sistema Completo para Barbearias</title>
+  <meta name="description" content="Sistema completo para barbearias: agendamentos, caixa, comissões, relatórios e muito mais. Teste grátis por 7 dias!">
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer"/>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Styles -->
+  <link rel="stylesheet" href="barberplus.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="topo">
+    <div class="container nav">
+      <a class="logo hover-raise" href="#topo" aria-label="Voltar ao topo">
+        <span class="logo-mark">B+</span>
+        <span class="logo-text">Barber<span>+</span></span>
+      </a>
+
+      <nav class="menu" id="menu">
+        <a class="link-underline" href="#vitrines">Início</a>
+        <a class="link-underline" href="#dashboard">Dashboard</a>
+        <a class="link-underline" href="#funcoes">Recursos</a>
+        <a class="link-underline" href="#casos-sucesso">Casos de Sucesso</a>
+        <a class="link-underline" href="#planos">Planos</a>
+        <a class="link-underline" href="#avaliacoes">Avaliações</a>
+        <a class="btn ghost hover-glow" href="#demo">Teste grátis</a>
+        <a class="btn solid hover-glow" href="#entrar">Entrar</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO — editorial melhorado -->
+  <section class="hero editorial" id="vitrines">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i>
+          <span>Mais de 2.500 barbearias confiam no Barber+</span>
+        </div>
+        <h1 id="animated-title">
+          <span id="typing-text">Sistema completo para barbearias modernas</span>
+          <span class="cursor">|</span>
+        </h1>
+        <p class="sub">Transforme sua barbearia em um negócio digital. Gerencie agendamentos, controle financeiro, comissões e muito mais em uma plataforma intuitiva e poderosa.</p>
+        
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">+150%</div>
+            <div class="stat-label">Aumento médio no faturamento</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">-70%</div>
+            <div class="stat-label">Redução no tempo administrativo</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Taxa de satisfação dos clientes</div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#planos" class="btn solid hover-glow">
+            <i class="fa-solid fa-rocket"></i>
+            Começar agora - Grátis por 7 dias
+          </a>
+          <a href="#dashboard" class="btn ghost hover-glow">
+            <i class="fa-solid fa-play"></i>
+            Ver demonstração
+          </a>
+        </div>
+        
+        <div class="hero-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>Sem cartão de crédito</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-headset"></i>
+            <span>Suporte especializado</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <span>Funciona em qualquer dispositivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-vitrine">
+        <div class="vitrine-main">
+          <div class="phone-mockup">
+            <div class="screen">
+              <div class="app-header">
+                <div class="time">14:30</div>
+                <div class="battery">
+                  <i class="fa-solid fa-battery-three-quarters"></i>
+                </div>
+              </div>
+              <div class="app-content">
+                <h3>Hoje • 15 agendamentos</h3>
+                <div class="appointment">
+                  <div class="client-avatar">JS</div>
+                  <div class="appointment-info">
+                    <div class="client-name">João Silva</div>
+                    <div class="service">Corte + Barba • R$ 45</div>
+                    <div class="time-slot">15:00 - 15:45</div>
+                  </div>
+                  <div class="status confirmed">✓</div>
+                </div>
+                <div class="appointment">
+                  <div class="client-avatar">MR</div>
+                  <div class="appointment-info">
+                    <div class="client-name">Miguel Rocha</div>
+                    <div class="service">Corte Social • R$ 30</div>
+                    <div class="time-slot">15:45 - 16:15</div>
+                  </div>
+                  <div class="status pending">⏱</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vitrine-features">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h4>Agenda Inteligente</h4>
+            <p>Lembretes automáticos e confirmação por WhatsApp</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h4>Relatórios Avançados</h4>
+            <p>Dashboards em tempo real com insights valiosos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="editorial-bg"></div>
+  </section>
+
+  <!-- DASHBOARD — melhorado com gráfico real -->
+  <section class="dash" id="dashboard">
+    <div class="container">
+      <div class="dash-head">
+        <p class="eyebrow">Dashboard Inteligente</p>
+        <h2>Sua barbearia em números — insights que geram resultados</h2>
+        <p class="muted">Monitore performance, identifique oportunidades e tome decisões baseadas em dados reais.</p>
+      </div>
+
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-period="hoje">Hoje</button>
+        <button class="dash-tab" data-period="semana">Esta Semana</button>
+        <button class="dash-tab" data-period="mes">Este Mês</button>
+        <button class="dash-tab" data-period="ano">Este Ano</button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="kpi hover-lift" data-kpi="faturamento">
+          <div class="kpi-top">
+            <span>Faturamento</span>
+            <div class="kpi-trend up">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+12,4%</span>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-faturamento">R$ 1.850</div>
+          <div class="kpi-meta">Meta: R$ 2.000 (92,5%)</div>
+          <div class="kpi-progress">
+            <div class="progress-bar" style="--progress: 92.5%"></div>
+          </div>
+        </div>
+
+        <div class="kpi hover-lift" data-kpi="agendamentos">
+          <div class="kpi-top">
+            <span>Agendamentos</span>
+            <div class="kpi-trend up">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+8</span>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-agendamentos">23</div>
+          <div class="kpi-meta">Média diária: 18 (+27%)</div>
+          <div class="kpi-progress">
+            <div class="progress-bar" style="--progress: 127%"></div>
+          </div>
+        </div>
+
+        <div class="kpi hover-lift" data-kpi="ticket">
+          <div class="kpi-top">
+            <span>Ticket Médio</span>
+            <div class="kpi-trend up">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+R$ 5</span>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-ticket">R$ 42</div>
+          <div class="kpi-meta">Mês anterior: R$ 37</div>
+          <div class="kpi-progress">
+            <div class="progress-bar" style="--progress: 113%"></div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>Performance dos Últimos 7 Dias</h3>
+            <div class="chart-controls">
+              <button class="chart-btn active" data-chart="faturamento">Faturamento</button>
+              <button class="chart-btn" data-chart="agendamentos">Agendamentos</button>
+              <button class="chart-btn" data-chart="clientes">Novos Clientes</button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="performanceChart"></canvas>
+          </div>
+        </div>
+
+        <div class="insights-panel">
+          <h3>
+            <i class="fa-solid fa-lightbulb"></i>
+            Insights Inteligentes
+          </h3>
+          <div class="insight-item">
+            <div class="insight-icon success">
+              <i class="fa-solid fa-trending-up"></i>
+            </div>
+            <div class="insight-content">
+              <h4>Excelente performance!</h4>
+              <p>Seu faturamento está 12% acima da média. Continue assim!</p>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-icon warning">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="insight-content">
+              <h4>Horário de pico</h4>
+              <p>15h-17h tem maior demanda. Considere ajustar preços neste período.</p>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-icon info">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="insight-content">
+              <h4>Clientes fiéis</h4>
+              <p>78% dos seus clientes retornaram este mês. Ótima retenção!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS/FUNCIONALIDADES -->
+  <section class="features" id="funcoes">
+    <div class="container">
+      <div class="features-header">
+        <p class="eyebrow center">Recursos Completos</p>
+        <h2 class="center">Tudo que sua barbearia precisa em um só lugar</h2>
+        <p class="center muted">Ferramentas profissionais para transformar seu negócio e aumentar seus resultados.</p>
+      </div>
+
+      <div class="features-tabs">
+        <button class="feature-tab active" data-category="agendamentos">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Agendamentos</span>
+        </button>
+        <button class="feature-tab" data-category="financeiro">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Financeiro</span>
+        </button>
+        <button class="feature-tab" data-category="clientes">
+          <i class="fa-solid fa-users"></i>
+          <span>Clientes</span>
+        </button>
+        <button class="feature-tab" data-category="marketing">
+          <i class="fa-solid fa-megaphone"></i>
+          <span>Marketing</span>
+        </button>
+      </div>
+
+      <div class="features-content">
+        <div class="feature-category active" data-category="agendamentos">
+          <div class="features-grid">
+            <div class="feature-card premium">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-calendar-plus"></i>
+                </div>
+                <div class="premium-badge">Premium</div>
+              </div>
+              <h3>Agenda Inteligente</h3>
+              <p>Sistema de agendamento com IA que otimiza automaticamente seus horários para maximizar o faturamento.</p>
+              <ul class="feature-list">
+                <li>Sugestão automática de horários</li>
+                <li>Bloqueio inteligente de intervalos</li>
+                <li>Otimização por tipo de serviço</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+              </div>
+              <h3>WhatsApp Integrado</h3>
+              <p>Envie lembretes, confirmações e promoções diretamente pelo WhatsApp de forma automatizada.</p>
+              <ul class="feature-list">
+                <li>Lembretes 24h e 2h antes</li>
+                <li>Confirmação de presença</li>
+                <li>Campanhas promocionais</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-list-check"></i>
+                </div>
+              </div>
+              <h3>Lista de Espera</h3>
+              <p>Aproveite cancelamentos e maximize sua agenda com sistema inteligente de lista de espera.</p>
+              <ul class="feature-list">
+                <li>Notificação automática de vagas</li>
+                <li>Priorização por histórico</li>
+                <li>Reagendamento facilitado</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-category" data-category="financeiro">
+          <div class="features-grid">
+            <div class="feature-card premium">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div class="premium-badge">Premium</div>
+              </div>
+              <h3>Relatórios Avançados</h3>
+              <p>Dashboards interativos com análises profundas do seu negócio e previsões de faturamento.</p>
+              <ul class="feature-list">
+                <li>Análise de tendências</li>
+                <li>Previsão de faturamento</li>
+                <li>Comparativo de períodos</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-percent"></i>
+                </div>
+              </div>
+              <h3>Comissões Automáticas</h3>
+              <p>Calcule comissões automaticamente com regras personalizáveis por profissional e serviço.</p>
+              <ul class="feature-list">
+                <li>Regras flexíveis</li>
+                <li>Metas e bonificações</li>
+                <li>Relatório por profissional</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-receipt"></i>
+                </div>
+              </div>
+              <h3>Controle de Caixa</h3>
+              <p>Gerencie entradas, saídas e formas de pagamento com controle total do fluxo de caixa.</p>
+              <ul class="feature-list">
+                <li>Múltiplas formas de pagamento</li>
+                <li>Sangria e suprimento</li>
+                <li>Fechamento automático</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-category" data-category="clientes">
+          <div class="features-grid">
+            <div class="feature-card premium">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="premium-badge">Premium</div>
+              </div>
+              <h3>CRM Inteligente</h3>
+              <p>Sistema de relacionamento com clientes que identifica padrões e sugere ações para aumentar a fidelização.</p>
+              <ul class="feature-list">
+                <li>Análise comportamental</li>
+                <li>Segmentação automática</li>
+                <li>Sugestões de retenção</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-gift"></i>
+                </div>
+              </div>
+              <h3>Programa de Fidelidade</h3>
+              <p>Crie programas de pontuação e recompensas para aumentar a frequência dos seus clientes.</p>
+              <ul class="feature-list">
+                <li>Sistema de pontos</li>
+                <li>Recompensas personalizadas</li>
+                <li>Campanhas de aniversário</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <h3>Avaliações e Feedback</h3>
+              <p>Colete avaliações automaticamente e monitore a satisfação dos seus clientes em tempo real.</p>
+              <ul class="feature-list">
+                <li>Pesquisa de satisfação</li>
+                <li>Integração com Google</li>
+                <li>Alertas de feedback negativo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-category" data-category="marketing">
+          <div class="features-grid">
+            <div class="feature-card premium">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="premium-badge">Premium</div>
+              </div>
+              <h3>Marketing Automatizado</h3>
+              <p>Campanhas inteligentes que se adaptam ao comportamento dos clientes para maximizar conversões.</p>
+              <ul class="feature-list">
+                <li>Campanhas por segmento</li>
+                <li>A/B testing automático</li>
+                <li>ROI em tempo real</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-tags"></i>
+                </div>
+              </div>
+              <h3>Promoções Inteligentes</h3>
+              <p>Crie promoções direcionadas baseadas no histórico e preferências dos seus clientes.</p>
+              <ul class="feature-list">
+                <li>Cupons personalizados</li>
+                <li>Promoções por horário</li>
+                <li>Campanhas sazonais</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-share-nodes"></i>
+                </div>
+              </div>
+              <h3>Redes Sociais</h3>
+              <p>Integração com Instagram e Facebook para automatizar posts e gerenciar sua presença digital.</p>
+              <ul class="feature-list">
+                <li>Posts automáticos</li>
+                <li>Stories programados</li>
+                <li>Análise de engajamento</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASOS DE SUCESSO -->
+  <section class="success-cases" id="casos-sucesso">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow center">Casos de Sucesso</p>
+        <h2 class="center">Barbearias que transformaram seus resultados</h2>
+        <p class="center muted">Veja como nossos clientes aumentaram seu faturamento e otimizaram suas operações.</p>
+      </div>
+
+      <div class="cases-grid">
+        <div class="case-card featured">
+          <div class="case-image">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1200&auto=format&fit=crop" alt="Barbearia Premium">
+            <div class="case-overlay">
+              <div class="case-results">
+                <div class="result-item">
+                  <div class="result-number">+180%</div>
+                  <div class="result-label">Faturamento</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-number">-60%</div>
+                  <div class="result-label">Tempo Admin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="case-content">
+            <h3>Barbearia Premium - São Paulo</h3>
+            <p>"Em 6 meses, nosso faturamento aumentou 180%. O sistema automatizou nossa agenda e liberou tempo para focar no atendimento. Hoje temos 3 unidades!"</p>
+            <div class="case-author">
+              <div class="author-avatar">
+                <img src="https://i.pravatar.cc/120?img=15" alt="Carlos Mendes">
+              </div>
+              <div class="author-info">
+                <div class="author-name">Carlos Mendes</div>
+                <div class="author-role">Proprietário</div>
+              </div>
+            </div>
+            <div class="case-metrics">
+              <div class="metric">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>450+ agendamentos/mês</span>
+              </div>
+              <div class="metric">
+                <i class="fa-solid fa-users"></i>
+                <span>1.200+ clientes ativos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-content">
+            <h3>Studio Cortes - Rio de Janeiro</h3>
+            <p>"O WhatsApp integrado reduziu nossas faltas em 70%. Os clientes adoram receber lembretes e confirmar pelo próprio celular."</p>
+            <div class="case-stats">
+              <div class="stat">
+                <div class="stat-number">+120%</div>
+                <div class="stat-label">Taxa de confirmação</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">-70%</div>
+                <div class="stat-label">Faltas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-content">
+            <h3>Barber Shop Elite - Belo Horizonte</h3>
+            <p>"Os relatórios me ajudaram a identificar os horários mais lucrativos. Ajustei os preços e aumentei a margem em 40%."</p>
+            <div class="case-stats">
+              <div class="stat">
+                <div class="stat-number">+40%</div>
+                <div class="stat-label">Margem de lucro</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">R$ 85</div>
+                <div class="stat-label">Ticket médio</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS — melhorados sem scroll -->
+  <section class="plans" id="planos">
+    <div class="container">
+      <div class="plans-header">
+        <p class="eyebrow center">Planos e Preços</p>
+        <h2 class="center">Escolha o plano ideal para sua barbearia</h2>
+        <p class="center muted">Comece grátis e escale conforme seu negócio cresce. Sem taxas ocultas, sem surpresas.</p>
+      </div>
+
+      <div class="pricing-toggle">
+        <span class="toggle-label">Mensal</span>
+        <div class="toggle-switch">
+          <input type="checkbox" id="pricingToggle">
+          <label for="pricingToggle" class="toggle-slider">
+            <span class="toggle-button"></span>
+          </label>
+        </div>
+        <span class="toggle-label">
+          Anual 
+          <span class="discount-badge">-20%</span>
+        </span>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan starter">
+          <div class="plan-header">
+            <h3>Starter</h3>
+            <p>Perfeito para começar</p>
+          </div>
+          <div class="plan-price">
+            <span class="currency">R$</span>
+            <span class="amount monthly">29</span>
+            <span class="amount yearly" style="display: none;">23</span>
+            <span class="period">/mês</span>
+          </div>
+          <div class="plan-savings yearly" style="display: none;">
+            <span>Economize R$ 72/ano</span>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Até 100 agendamentos/mês</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>1 profissional</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Agenda básica</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Cadastro de clientes</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Relatórios básicos</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Suporte por email</span>
+            </li>
+          </ul>
+          <button class="plan-cta">
+            <span>Começar grátis</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="plan-trial">7 dias grátis • Sem cartão</div>
+        </div>
+
+        <div class="plan professional featured">
+          <div class="plan-badge">Mais Popular</div>
+          <div class="plan-header">
+            <h3>Professional</h3>
+            <p>Para barbearias em crescimento</p>
+          </div>
+          <div class="plan-price">
+            <span class="currency">R$</span>
+            <span class="amount monthly">59</span>
+            <span class="amount yearly" style="display: none;">47</span>
+            <span class="period">/mês</span>
+          </div>
+          <div class="plan-savings yearly" style="display: none;">
+            <span>Economize R$ 144/ano</span>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Agendamentos ilimitados</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Até 3 profissionais</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>WhatsApp integrado</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Controle de caixa</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Comissões automáticas</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Relatórios avançados</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Lista de espera</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Suporte prioritário</span>
+            </li>
+          </ul>
+          <button class="plan-cta">
+            <span>Começar grátis</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="plan-trial">7 dias grátis • Sem cartão</div>
+        </div>
+
+        <div class="plan enterprise">
+          <div class="plan-header">
+            <h3>Enterprise</h3>
+            <p>Para redes e grandes barbearias</p>
+          </div>
+          <div class="plan-price">
+            <span class="currency">R$</span>
+            <span class="amount monthly">99</span>
+            <span class="amount yearly" style="display: none;">79</span>
+            <span class="period">/mês</span>
+          </div>
+          <div class="plan-savings yearly" style="display: none;">
+            <span>Economize R$ 240/ano</span>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Tudo do Professional</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Profissionais ilimitados</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Múltiplas unidades</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>IA para otimização</span>
+              <span class="premium-tag">Premium</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Marketing automatizado</span>
+              <span class="premium-tag">Premium</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>API personalizada</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Gerente de sucesso</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <span>Suporte 24/7</span>
+            </li>
+          </ul>
+          <button class="plan-cta">
+            <span>Começar grátis</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="plan-trial">7 dias grátis • Sem cartão</div>
+        </div>
+      </div>
+
+      <div class="plans-guarantee">
+        <div class="guarantee-content">
+          <div class="guarantee-icon">
+            <i class="fa-solid fa-shield-check"></i>
+          </div>
+          <div class="guarantee-text">
+            <h4>Garantia de 30 dias</h4>
+            <p>Não ficou satisfeito? Devolvemos 100% do seu dinheiro, sem perguntas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans-faq">
+        <h3>Perguntas Frequentes</h3>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>Posso trocar de plano a qualquer momento?</h4>
+            <p>Sim! Você pode fazer upgrade ou downgrade do seu plano a qualquer momento. As mudanças são aplicadas imediatamente.</p>
+          </div>
+          <div class="faq-item">
+            <h4>O que acontece após o período gratuito?</h4>
+            <p>Após 7 dias, você será cobrado automaticamente pelo plano escolhido. Pode cancelar a qualquer momento antes do vencimento.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Há taxa de setup ou instalação?</h4>
+            <p>Não! Não cobramos nenhuma taxa adicional. O preço que você vê é exatamente o que você paga.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Posso cancelar quando quiser?</h4>
+            <p>Claro! Não há fidelidade. Você pode cancelar sua assinatura a qualquer momento direto no painel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES — melhoradas -->
+  <section class="reviews" id="avaliacoes">
+    <div class="container">
+      <div class="reviews-header">
+        <p class="eyebrow center">Avaliações</p>
+        <h2 class="center">O que nossos clientes dizem</h2>
+        <div class="reviews-stats">
+          <div class="review-stat">
+            <div class="stat-number">4.9</div>
+            <div class="stat-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="stat-label">Média geral</div>
+          </div>
+          <div class="review-stat">
+            <div class="stat-number">2.500+</div>
+            <div class="stat-label">Avaliações</div>
+          </div>
+          <div class="review-stat">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Recomendam</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-carousel">
+        <div class="reviews-track" id="reviewsTrack">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <img src="https://i.pravatar.cc/120?img=36" alt="Luisa Simon" class="reviewer-avatar">
+                <div class="reviewer-details">
+                  <h4>Luisa Simon</h4>
+                  <p>Studio Lu • São Paulo</p>
+                  <div class="review-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="review-badge verified">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Verificado</span>
+              </div>
+            </div>
+            <blockquote>
+              "Revolucionou minha barbearia! Os agendamentos automáticos reduziram faltas em 80% e o controle financeiro me deu visibilidade total do negócio. Em 4 meses aumentei o faturamento em 150%."
+            </blockquote>
+            <div class="review-metrics">
+              <div class="metric">
+                <span class="metric-label">Redução de faltas:</span>
+                <span class="metric-value">80%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Aumento no faturamento:</span>
+                <span class="metric-value">150%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <img src="https://i.pravatar.cc/120?img=12" alt="Bruno Santos" class="reviewer-avatar">
+                <div class="reviewer-details">
+                  <h4>Bruno Santos</h4>
+                  <p>BS Barber • Rio de Janeiro</p>
+                  <div class="review-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="review-badge verified">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Verificado</span>
+              </div>
+            </div>
+            <blockquote>
+              "O sistema é incrivelmente intuitivo. Meus funcionários aprenderam em minutos. Os relatórios me ajudam a tomar decisões baseadas em dados reais, não mais no 'achismo'."
+            </blockquote>
+            <div class="review-metrics">
+              <div class="metric">
+                <span class="metric-label">Tempo de implementação:</span>
+                <span class="metric-value">2 dias</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Satisfação da equipe:</span>
+                <span class="metric-value">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <img src="https://i.pravatar.cc/120?img=32" alt="Carla Nobre" class="reviewer-avatar">
+                <div class="reviewer-details">
+                  <h4>Carla Nobre</h4>
+                  <p>Carla & Cia • Belo Horizonte</p>
+                  <div class="review-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="review-badge verified">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Verificado</span>
+              </div>
+            </div>
+            <blockquote>
+              "A integração com WhatsApp foi um divisor de águas. Meus clientes adoram receber lembretes e confirmar pelo celular. O programa de fidelidade aumentou a frequência dos clientes em 40%."
+            </blockquote>
+            <div class="review-metrics">
+              <div class="metric">
+                <span class="metric-label">Aumento na frequência:</span>
+                <span class="metric-value">40%</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Taxa de confirmação:</span>
+                <span class="metric-value">95%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <img src="https://i.pravatar.cc/120?img=5" alt="Diego Vieira" class="reviewer-avatar">
+                <div class="reviewer-details">
+                  <h4>Diego Vieira</h4>
+                  <p>Barbearia do D • Salvador</p>
+                  <div class="review-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="review-badge verified">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Verificado</span>
+              </div>
+            </div>
+            <blockquote>
+              "Antes eu perdia horas fazendo relatórios manualmente. Agora tenho tudo automatizado e posso focar no que realmente importa: atender bem meus clientes. O ROI foi incrível!"
+            </blockquote>
+            <div class="review-metrics">
+              <div class="metric">
+                <span class="metric-label">Economia de tempo:</span>
+                <span class="metric-value">15h/semana</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">ROI em 6 meses:</span>
+                <span class="metric-value">300%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-navigation">
+          <button class="review-nav prev" id="reviewPrev">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="review-nav next" id="reviewNext">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="reviews-dots" id="reviewsDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Pronto para transformar sua barbearia?</h2>
+        <p>Junte-se a mais de 2.500 barbearias que já aumentaram seus resultados com o Barber+</p>
+        <div class="cta-features">
+          <div class="cta-feature">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Setup em 5 minutos</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>7 dias grátis</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fa-solid fa-headset"></i>
+            <span>Suporte especializado</span>
+          </div>
+        </div>
+        <div class="cta-buttons">
+          <a href="#planos" class="btn solid large">
+            <i class="fa-solid fa-rocket"></i>
+            Começar agora - Grátis por 7 dias
+          </a>
+          <a href="#demo" class="btn ghost large">
+            <i class="fa-solid fa-calendar"></i>
+            Agendar demonstração
+          </a>
+        </div>
+        <div class="cta-guarantee">
+          <i class="fa-solid fa-medal"></i>
+          <span>Garantia de satisfação de 30 dias ou seu dinheiro de volta</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-mark">B+</span>
+            <span class="logo-text">Barber<span>+</span></span>
+          </div>
+          <p>O sistema completo para transformar sua barbearia em um negócio digital de sucesso.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/lucaspizzol" target="_blank" class="social-link" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Produto</h4>
+            <ul>
+              <li><a href="#funcoes">Recursos</a></li>
+              <li><a href="#planos">Preços</a></li>
+              <li><a href="#dashboard">Dashboard</a></li>
+              <li><a href="#api">API</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Empresa</h4>
+            <ul>
+              <li><a href="#sobre">Sobre nós</a></li>
+              <li><a href="#casos-sucesso">Casos de sucesso</a></li>
+              <li><a href="#blog">Blog</a></li>
+              <li><a href="#carreiras">Carreiras</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Suporte</h4>
+            <ul>
+              <li><a href="#ajuda">Central de ajuda</a></li>
+              <li><a href="#contato">Contato</a></li>
+              <li><a href="#status">Status do sistema</a></li>
+              <li><a href="#seguranca">Segurança</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#privacidade">Privacidade</a></li>
+              <li><a href="#termos">Termos de uso</a></li>
+              <li><a href="#cookies">Cookies</a></li>
+              <li><a href="#lgpd">LGPD</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          <p>&copy; <span id="currentYear"></span> Barber+. Todos os direitos reservados.</p>
+        </div>
+        <div class="footer-badges">
+          <div class="security-badge">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>SSL Seguro</span>
+          </div>
+          <div class="security-badge">
+            <i class="fa-solid fa-lock"></i>
+            <span>LGPD Compliant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <div class="whatsapp-fab" id="whatsappFab">
+    <div class="whatsapp-tooltip">
+      <span>Fale conosco no WhatsApp</span>
+    </div>
+    <div class="whatsapp-button">
+      <i class="fa-brands fa-whatsapp"></i>
+    </div>
+  </div>
+
+  <!-- Chat de Suporte Melhorado -->
+  <div class="support-chat" id="supportChat">
+    <div class="chat-fab" id="chatFab">
+      <div class="chat-tooltip">
+        <span>Precisa de ajuda?</span>
+      </div>
+      <div class="chat-button">
+        <i class="fa-solid fa-comments"></i>
+        <div class="chat-notification" id="chatNotification">1</div>
+      </div>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div class="chat-agent">
+          <div class="agent-avatar">
+            <img src="https://i.pravatar.cc/120?img=25" alt="Suporte">
+            <div class="agent-status online"></div>
+          </div>
+          <div class="agent-info">
+            <h4>Ana - Suporte Barber+</h4>
+            <p>Online agora</p>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="chat-message bot">
+          <div class="message-avatar">
+            <img src="https://i.pravatar.cc/120?img=25" alt="Suporte">
+          </div>
+          <div class="message-content">
+            <p>Olá! 👋 Sou a Ana do suporte Barber+. Como posso ajudar você hoje?</p>
+            <div class="message-time">Agora</div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-action" data-action="demo">
+            <i class="fa-solid fa-play"></i>
+            <span>Ver demonstração</span>
+          </button>
+          <button class="quick-action" data-action="pricing">
+            <i class="fa-solid fa-tag"></i>
+            <span>Informações sobre preços</span>
+          </button>
+          <button class="quick-action" data-action="trial">
+            <i class="fa-solid fa-gift"></i>
+            <span>Como funciona o teste grátis?</span>
+          </button>
+          <button class="quick-action" data-action="migration">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            <span>Migração de dados</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+          <input type="text" id="chatInput" placeholder="Digite sua mensagem..." autocomplete="off">
+          <button class="chat-send" id="chatSend">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="chat-powered">
+          <span>Powered by Barber+ AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="barberplus.js"></script>
+</body>
+</html>

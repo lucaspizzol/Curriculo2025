@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Calculadora Web — JS Puro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Calculadora funcional construída com JavaScript puro: manipulação do DOM, eventos e gerenciamento de estado." />
+  <link rel="stylesheet" href="calculadora.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Calculadora Web">
+    <!-- Painel principal -->
+    <section class="panel" aria-labelledby="tit-calc">
+      <div class="header">
+        <div class="title" id="tit-calc">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Calculadora</span>
+          <span class="chip">JS Puro</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="themeBtn" aria-pressed="false" aria-label="Alternar tema claro/escuro">🌗 Tema</button>
+          <button class="btn btn--danger" id="clearAllBtn" aria-label="Limpar tudo (ESC)">C</button>
+          <button class="btn btn--accent" id="equalsBtn" aria-label="Calcular (Enter)">=</button>
+        </div>
+      </div>
+
+      <div class="display" aria-live="polite" aria-atomic="true">
+        <div class="expr" id="expression" title="Expressão atual"></div>
+        <div class="value" id="display" title="Resultado ou número em edição">0</div>
+      </div>
+
+      <!-- Teclas -->
+      <div class="keys" role="group" aria-label="Teclas da calculadora">
+        <!-- Linha 1 -->
+        <button class="key danger" data-action="clear-entry" aria-label="CE (limpar entrada)">CE</button>
+        <button class="key danger" data-action="backspace" aria-label="Apagar último dígito (Backspace)">⌫</button>
+        <button class="key op" data-op="percent" aria-label="Porcentagem">%</button>
+        <button class="key op" data-op="divide" aria-label="Dividir">÷</button>
+
+        <!-- Linha 2 -->
+        <button class="key" data-num="7">7</button>
+        <button class="key" data-num="8">8</button>
+        <button class="key" data-num="9">9</button>
+        <button class="key op" data-op="multiply" aria-label="Multiplicar">×</button>
+
+        <!-- Linha 3 -->
+        <button class="key" data-num="4">4</button>
+        <button class="key" data-num="5">5</button>
+        <button class="key" data-num="6">6</button>
+        <button class="key op" data-op="minus" aria-label="Subtrair">−</button>
+
+        <!-- Linha 4 -->
+        <button class="key" data-num="1">1</button>
+        <button class="key" data-num="2">2</button>
+        <button class="key" data-num="3">3</button>
+        <button class="key op" data-op="plus" aria-label="Somar">+</button>
+
+        <!-- Linha 5 -->
+        <button class="key" data-action="negate" aria-label="Trocar sinal">±</button>
+        <button class="key" data-num="0">0</button>
+        <button class="key" data-num=".">,</button>
+        <button class="key equal" data-action="equals" aria-label="Igual">=</button>
+
+        <!-- Linha 6: Funções extras -->
+        <button class="key" data-fn="sqrt" aria-label="Raiz quadrada">√x</button>
+        <button class="key" data-fn="square" aria-label="Quadrado">x²</button>
+        <button class="key" data-fn="reciprocal" aria-label="Inverso">1/x</button>
+        <button class="key" data-fn="repeat" aria-label="Repetir última operação">↻</button>
+
+        <!-- Linha 7: Memória -->
+        <button class="key" data-mem="mc" aria-label="Memória apagar">MC</button>
+        <button class="key" data-mem="mr" aria-label="Memória recuperar">MR</button>
+        <button class="key" data-mem="mplus" aria-label="Memória somar">M+</button>
+        <button class="key" data-mem="mminus" aria-label="Memória subtrair">M-</button>
+      </div>
+    </section>
+
+    <!-- Histórico -->
+    <aside class="history" aria-labelledby="tit-hist">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="tit-hist">Histórico <span class="chip" id="histCount">0 itens</span></h3>
+        <div class="actions">
+          <button class="btn" id="copyBtn" aria-label="Copiar resultado (Ctrl+C)">📋 Copiar</button>
+          <button class="btn" id="clearHistBtn" aria-label="Limpar histórico">Limpar</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList" role="list" aria-label="Lista de operações"></div>
+      <p class="muted" style="margin:0">Dicas: teclado funciona! (números, + − × ÷, Enter, Backspace, ESC).</p>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ========== Estado da Calculadora ==========
+    const displayEl = document.getElementById('display');
+    const exprEl = document.getElementById('expression');
+    const histEl = document.getElementById('historyList');
+    const histCountEl = document.getElementById('histCount');
+    const toastEl = document.getElementById('toast');
+
+    const state = {
+      current: '0',       // número em edição
+      previous: null,     // acumulador
+      operator: null,     // '+', '-', '*', '/'
+      overwrite: true,    // se verdadeiro, próximo dígito substitui (pós-igual)
+      memory: 0,          // memória simples
+      lastOp: null,       // última operação aplicada (para repeat)
+      history: []         // {expr, result}
+    };
+
+    const fmt = (n) => {
+      // formata com separador de milhar e vírgula decimal brasileira quando viável
+      const [i, d] = String(n).split('.');
+      const ii = i.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return d ? `${ii},${d}` : ii;
+    };
+
+    const parseNum = (s) => {
+      // aceita vírgula ou ponto como decimal
+      if (typeof s === 'number') return s;
+      const normalized = String(s).replace(/\./g,'').replace(',', '.');
+      const num = Number(normalized);
+      return Number.isFinite(num) ? num : 0;
+    };
+
+    const clampPrec = (x) => {
+      // corrige problemas de ponto flutuante e limita casas
+      const fixed = Number.parseFloat(Number(x).toFixed(12));
+      return Number.isFinite(fixed) ? fixed : 0;
+    };
+
+    const updateDisplay = () => {
+      displayEl.textContent = state.current.includes('.') || state.current.includes(',')
+        ? fmt(state.current.replace('.', ','))
+        : fmt(state.current);
+      // expressão amigável
+      const opSym = { '+': ' + ', '-': ' − ', '*': ' × ', '/': ' ÷ ' }[state.operator] || '';
+      exprEl.textContent = (state.previous !== null && state.operator)
+        ? `${fmt(state.previous)}${opSym}${state.overwrite ? '' : ''}`
+        : '';
+      histCountEl.textContent = `${state.history.length} ${state.history.length===1 ? 'item' : 'itens'}`;
+    };
+
+    // ========== Operações Básicas ==========
+    const applyOp = (a, b, op) => {
+      a = parseNum(a); b = parseNum(b);
+      switch(op){
+        case '+': return clampPrec(a + b);
+        case '-': return clampPrec(a - b);
+        case '*': return clampPrec(a * b);
+        case '/': return b === 0 ? NaN : clampPrec(a / b);
+        default: return b;
+      }
+    };
+
+    const handleNumber = (digit) => {
+      if (state.overwrite) {
+        if (digit === '.') state.current = '0.';
+        else state.current = digit;
+        state.overwrite = false;
+      } else {
+        if (digit === '.') {
+          if (state.current.includes('.') || state.current.includes(',')) return;
+          state.current += '.';
+        } else if (state.current === '0') {
+          state.current = digit;
+        } else {
+          state.current += digit;
+        }
+      }
+      updateDisplay();
+    };
+
+    const setOperator = (op) => {
+      const ops = { plus: '+', minus: '-', multiply: '*', divide: '/' };
+      const symbol = ops[op] || op;
+      if (state.operator && !state.overwrite) {
+        // já tem operador e usuário digitou outro: resolve corrente
+        const result = applyOp(state.previous, state.current, state.operator);
+        state.previous = result;
+        state.current = String(result);
+      } else {
+        state.previous = parseNum(state.current);
+      }
+      state.operator = symbol;
+      state.overwrite = true;
+      updateDisplay();
+    };
+
+    const equal = () => {
+      if (state.operator === null || state.previous === null) return;
+      const a = state.previous;
+      const b = parseNum(state.current);
+      const result = applyOp(a, b, state.operator);
+      const expr = `${fmt(a)} ${({'+':'+' ,'-':'−' ,'*':'×' ,'/':'÷'})[state.operator]} ${fmt(b)} =`;
+
+      state.history.unshift({ expr, result });
+      if (state.history.length > 50) state.history.pop();
+
+      state.current = String(result);
+      state.previous = null;
+      state.lastOp = { a: result, b, operator: state.operator }; // salva b e op pra "repeat"
+      state.operator = null;
+      state.overwrite = true;
+      renderHistory();
+      updateDisplay();
+      if (!Number.isFinite(result)) showToast('Operação inválida');
+    };
+
+    const repeatLast = () => {
+      // repete última operação sobre o valor atual (padrão das calculadoras)
+      if (!state.lastOp) return;
+      const now = parseNum(state.current);
+      const { b, operator } = state.lastOp;
+      const result = applyOp(now, b, operator);
+      const expr = `${fmt(now)} ${({'+':'+' ,'-':'−' ,'*':'×' ,'/':'÷'})[operator]} ${fmt(b)} =`;
+      state.history.unshift({ expr, result });
+      if (state.history.length > 50) state.history.pop();
+      state.current = String(result);
+      state.overwrite = true;
+      renderHistory();
+      updateDisplay();
+    };
+
+    const backspace = () => {
+      if (state.overwrite) return;
+      if (state.current.length <= 1 || (state.current.length === 2 && state.current.startsWith('-'))) {
+        state.current = '0'; state.overwrite = true;
+      } else {
+        state.current = state.current.slice(0, -1);
+      }
+      updateDisplay();
+    };
+
+    const clearEntry = () => {
+      state.current = '0'; state.overwrite = true; updateDisplay();
+    };
+
+    const clearAll = () => {
+      state.current = '0';
+      state.previous = null;
+      state.operator = null;
+      state.overwrite = true;
+      state.lastOp = null;
+      updateDisplay();
+    };
+
+    const negate = () => {
+      if (state.current === '0') return;
+      if (String(state.current).startsWith('-')) state.current = String(state.current).slice(1);
+      else state.current = '-' + state.current;
+      updateDisplay();
+    };
+
+    // Funções unárias
+    const fnMap = {
+      sqrt: (x) => x < 0 ? NaN : Math.sqrt(x),
+      square: (x) => x * x,
+      reciprocal: (x) => x === 0 ? NaN : 1 / x
+    };
+
+    const applyUnary = (name) => {
+      const x = parseNum(state.current);
+      const f = fnMap[name];
+      if (!f) return;
+      const result = clampPrec(f(x));
+      const expr = `${name==='sqrt'?'√':name==='square'?'sqr':'1/'}(${fmt(x)}) =`;
+      state.history.unshift({ expr, result });
+      if (state.history.length > 50) state.history.pop();
+      state.current = String(result);
+      state.overwrite = true;
+      renderHistory();
+      updateDisplay();
+      if (!Number.isFinite(result)) showToast('Operação inválida');
+    };
+
+    // Porcentagem (padrão calculadora: a op b% => a op (a*b/100))
+    const percent = () => {
+      if (state.previous === null || !state.operator) return;
+      const a = state.previous;
+      const b = parseNum(state.current);
+      const pct = clampPrec(a * b / 100);
+      state.current = String(pct);
+      updateDisplay();
+    };
+
+    // Memória
+    const memory = {
+      mc(){ state.memory = 0; showToast('Memória limpa (MC)') },
+      mr(){ state.current = String(clampPrec(state.memory)); state.overwrite = true; updateDisplay(); showToast('Memória recuperada (MR)') },
+      mplus(){ state.memory = clampPrec(state.memory + parseNum(state.current)); showToast('Adicionado à memória (M+)') },
+      mminus(){ state.memory = clampPrec(state.memory - parseNum(state.current)); showToast('Subtraído da memória (M-)') },
+    };
+
+    // Histórico
+    const renderHistory = () => {
+      histEl.innerHTML = state.history.map((h, i) => `
+        <div class="history-item" role="listitem" aria-posinset="${i+1}" aria-setsize="${state.history.length}">
+          <div class="expr">${h.expr}</div>
+          <div class="result">${fmt(h.result)}</div>
+        </div>
+      `).join('');
+    };
+
+    // Toast
+    let toastTimer;
+    const showToast = (msg) => {
+      clearTimeout(toastTimer);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 1600);
+    };
+
+    // ========== Interações com o DOM ==========
+    document.querySelectorAll('.key').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const num = btn.getAttribute('data-num');
+        const op = btn.getAttribute('data-op');
+        const action = btn.getAttribute('data-action');
+        const fn = btn.getAttribute('data-fn');
+        const mem = btn.getAttribute('data-mem');
+
+        if (num !== null){
+          handleNumber(num === ',' ? '.' : num);
+          return;
+        }
+        if (op){
+          if (op === 'percent') { percent(); return; }
+          setOperator(op);
+          return;
+        }
+        if (action){
+          if (action === 'equals') { equal(); return; }
+          if (action === 'clear-entry') { clearEntry(); return; }
+          if (action === 'backspace') { backspace(); return; }
+          if (action === 'negate') { negate(); return; }
+        }
+        if (fn){ applyUnary(fn); return; }
+        if (mem && memory[mem]) { memorymem; return; }
+      });
+    });
+
+    // Botões topo
+    document.getElementById('equalsBtn').addEventListener('click', equal);
+    document.getElementById('clearAllBtn').addEventListener('click', clearAll);
+
+    // Tema com persistência
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('calc-theme'); // 'light' | 'dark'
+    if (savedTheme === 'light') {
+      document.body.classList.add('light');
+      themeBtn.setAttribute('aria-pressed','true');
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      localStorage.setItem('calc-theme', isLight ? 'light' : 'dark');
+      themeBtn.setAttribute('aria-pressed', String(isLight));
+    });
+
+    // Copiar
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(displayEl.textContent.replace(/\./g,'').replace(',', '.'));
+        showToast('Resultado copiado!');
+      } catch {
+        showToast('Não foi possível copiar.');
+      }
+    });
+
+    // Limpar histórico
+    document.getElementById('clearHistBtn').addEventListener('click', () => {
+      state.history = []; renderHistory(); updateDisplay();
+    });
+
+    // Igual do cabeçalho é redundante, mas mantém UX
+    // Teclado
+    window.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (/^\d$/.test(k)) { handleNumber(k); return; }
+      if (k === '.' || k === ',') { handleNumber('.'); return; }
+      if (k === 'Enter' || k === '=') { e.preventDefault(); equal(); return; }
+      if (k === 'Backspace') { backspace(); return; }
+      if (k === 'Escape') { clearAll(); return; }
+
+      if (k === '+' || k === '-' || k === '*' || k === '/'){
+        setOperator({'+':'plus','-':'minus','*':'multiply','/':'divide'}[k]); return;
+      }
+      if (k === '%'){ percent(); return; }
+    });
+
+    // Botão "repeat" (↻)
+    document.querySelector('[data-fn="repeat"]').addEventListener('click', repeatLast);
+
+    // Inicializa UI
+    renderHistory();
+    updateDisplay();
+  </script>
+</body>
+</html>

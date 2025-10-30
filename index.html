@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Lucas Pizzol</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header-buttons">
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema de cores">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="pdf-button" id="pdfButton" aria-label="Baixar currículo em PDF">
+            <i class="fas fa-file-pdf"></i>
+        </button>
+        <!-- Novo Botão de Tradução -->
+        <button class="translate-button" id="translateButton" aria-label="Traduzir página">
+            <i class="fas fa-language"></i> <span id="translateButtonText">EN</span>
+        </button>
+    </div>
+
+    <div class="download-indicator" id="downloadIndicator">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Gerando PDF...</span>
+    </div>
+
+    <div class="container" id="resumeContent">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile">
+                <img src="foto-perfil.jpg" alt="Lucas Pizzol" class="profile-img">
+                <h1>Lucas Pizzol de Oliveira Morandi</h1>
+                <p data-translate-key="jobTitle">Estudante de Ciência da Computação</p>
+                
+                <nav class="social-links" aria-label="Links Sociais">
+                    <a href="https://www.linkedin.com/in/lucas-pizzol-de-oliveira-morandi-8a86642a0/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.instagram.com/lucaspizzol" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Lucas Pizzol">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/lucaspizzol" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Lucas Pizzol">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </nav>
+            </div>
+            
+            <address class="contact-info">
+                <h3 class="section-title"><i class="fas fa-address-card"></i> <span data-translate-key="contactTitle">Contato</span></h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:lucas.pizzol@outlook.com" style="color: inherit; text-decoration: none;">lucas.pizzol@outlook.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+5527997666427" style="color: inherit; text-decoration: none;">(27) 99766-6427</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p data-translate-key="address">Travessa 7 de Junho, 15<br>Coqueiral de Itaparica<br>Vila Velha, ES</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span data-translate-key="age">21 anos</span>
+                </div>
+            </address>
+            
+            <div class="skills">
+                <h3 class="section-title"><i class="fas fa-code"></i> <span data-translate-key="techSkillsTitle">Habilidades Técnicas</span></h3>
+                <div class="skill-item">
+                    <span>Python</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 85%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>Java</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 70%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>C</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 80%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>JavaScript & TypeScript</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 85%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>React & Node.js</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 80%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>MySQL & Oracle DB</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 80%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>Pacote Adobe & Figma</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+
+                <div class="skill-item">
+                    <span>Excel</span>
+                </div>
+                <div class="skill-level">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+            </div>
+            
+            <div class="certifications">
+                <h3 class="section-title"><i class="fas fa-certificate"></i> <span data-translate-key="certificationsTitle">Certificações</span></h3>
+                <div class="cert-item">
+                    <div class="cert-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <strong>Oracle Database Foundations</strong>
+                        <p>Oracle Academy - Concluído em Maio 2024</p>
+                        <p style="font-size: 0.8rem; margin-top: 5px;" data-translate-key="oracleCertDesc">Fundamentos de Banco de Dados</p>
+                        <a href="https://www.linkedin.com/in/lucas-pizzol-de-oliveira-morandi-8a86642a0/overlay/1716806247423/single-media-viewer/?profileId=ACoAAEi2TgAB" class="cert-link" target="_blank" rel="noopener noreferrer">
+                            <span data-translate-key="viewCertificate">Ver Certificado</span> <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="languages">
+                <h3 class="section-title"><i class="fas fa-language"></i> <span data-translate-key="languagesTitle">Idiomas</span></h3>
+                <div class="language-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-translate-key="langPortuguese">Português - Nativo</span>
+                </div>
+                <div class="language-item" style="align-items: flex-start;">
+                    <i class="fas fa-check-circle" style="margin-top: 4px;"></i>
+                    <div>
+                        <span data-translate-key="langEnglishLevel">Inglês - Avançado</span>
+                        <p style="font-size: 0.8rem; margin-top: 2px; color: var(--light);" data-translate-key="langEnglishCourse">Curso completo na Lotus English - São Gabriel da Palha</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nova Seção de Medalhas na Sidebar -->
+            <div class="medals-sidebar">
+                <div class="medal" data-tooltip-key="medalTooltipBase27">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <div class="watermark">Desenvolvido por Lucas Pizzol</div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="card">
+                <h2 class="card-title"><i class="fas fa-user"></i> <span data-translate-key="profileTitle">Perfil Profissional</span></h2>
+                <p data-translate-key="profileSummary">Estudante dedicado de Ciência da Computação (4º período) na Universidade Vila Velha (UVV), com formação técnica no Instituto Federal do Espírito Santo (IFES). Possuo sólidos conhecimentos em programação, desenvolvimento web, banco de dados, Inteligência Artificial e experiência em projetos acadêmicos com foco em desenvolvimento de sistemas e trabalho em equipe.</p>
+                
+                <div class="highlight">
+                    <strong data-translate-key="objectiveTitle">Objetivo:</strong> <span data-translate-key="objectiveText">Busco estágio em Tecnologia da Informação, com foco em desenvolvimento de software (React, Node.js), segurança de dados e IA, onde possa aplicar meus conhecimentos técnicos, contribuir para projetos desafiadores e desenvolver minhas habilidades profissionais em um ambiente dinâmico e inovador.</span>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2 class="card-title"><i class="fas fa-graduation-cap"></i> <span data-translate-key="educationTitle">Formação Acadêmica</span></h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Universidade Vila Velha - UVV</div>
+                            <div class="timeline-date">fev de 2024 - dez de 2027</div>
+                        </div>
+                        <div class="timeline-subtitle">Bacharelado em Ciência da Computação</div>
+                        <p data-translate-key="uvvStatus">4º período - Cursando</p>
+                        <p data-translate-key="uvvDescription">Formação focada em algoritmos, estrutura de dados, programação orientada a objetos, desenvolvimento web, banco de dados, IA e engenharia de software.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Algoritmos</span>
+                            <span class="tech-tag" data-translate-key="tagIAML">IA & Machine Learning</span>
+                            <span class="tech-tag" data-translate-key="tagWebDev">Desenvolvimento Web</span>
+                            <span class="tech-tag" data-translate-key="tagDatabase">Banco de Dados</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div class="timeline-title">IFES - Instituto Federal do Espírito Santo</div>
+                            <div class="timeline-date">2021 - 2023</div>
+                        </div>
+                        <div class="timeline-subtitle">Formação Técnica</div>
+                        <p data-translate-key="ifesDescription">Desenvolvimento de habilidades técnicas em programação, gestão de projetos, fundamentos da computação e resolução de problemas.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag" data-translate-key="tagProgLogic">Lógica de Programação</span>
+                            <span class="tech-tag" data-translate-key="tagProjManagement">Gestão de Projetos</span>
+                            <span class="tech-tag" data-translate-key="tagTechSkills">Habilidades Técnicas</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="card-title"><i class="fas fa-trophy"></i> <span data-translate-key="achievementsTitle">Conquistas e Reconhecimentos</span></h2>
+                <div class="achievements">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div>
+                            <strong>Selecionado Base27</strong>
+                            <p data-translate-key="achieveBase27">Projeto escolhido para apresentação no hub de inovação</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div>
+                            <strong>Certificação Oracle</strong>
+                            <p data-translate-key="achieveOracle">Database Foundations concluída com sucesso</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <strong>Hackathon UVV 2025</strong>
+                            <p data-translate-key="achieveHackathon">Participação em competição de desenvolvimento</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <strong>Campus Party SP</strong>
+                            <p data-translate-key="achieveCampusParty">Participação no maior evento de tecnologia</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2 class="card-title"><i class="fas fa-tools"></i> <span data-translate-key="coreCompetenciesTitle">Competências Técnicas</span></h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="skill-category-title" data-translate-key="skillsCatLang">Linguagens & Frameworks</div>
+                        <ul class="skill-list">
+                            <li class="skill-list-item"><i class="fas fa-check"></i> Python & IA</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> React & Node.js</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> JavaScript/TypeScript</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> HTML/CSS</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <div class="skill-category-title" data-translate-key="skillsCatDb">Banco de Dados</div>
+                        <ul class="skill-list">
+                            <li class="skill-list-item"><i class="fas fa-check"></i> MySQL</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> Oracle Database</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> SGBD</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <div class="skill-category-title" data-translate-key="skillsCatDesign">Design & Modelagem</div>
+                        <ul class="skill-list">
+                            <li class="skill-list-item"><i class="fas fa-check"></i> Figma & UI/UX</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> Cinema 4D (C4D)</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> Prototipagem</li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> Design System</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <div class="skill-category-title" data-translate-key="skillsCatInterest">Áreas de Interesse</div>
+                        <ul class="skill-list">
+                            <li class="skill-list-item"><i class="fas fa-check"></i> <span data-translate-key="interestAI">Inteligência Artificial</span></li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> <span data-translate-key="interestDataSec">Segurança de Dados</span></li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> <span data-translate-key="interestFullStack">Desenvolvimento Full-Stack</span></li>
+                            <li class="skill-list-item"><i class="fas fa-check"></i> <span data-translate-key="interestDataAnalysis">Análise de Dados</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2 class="card-title"><i class="fas fa-briefcase"></i> <span data-translate-key="experienceTitle">Experiências e Eventos</span></h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Hackathon UVV 2025</div>
+                            <div class="timeline-date">2025</div>
+                        </div>
+                        <div class="timeline-subtitle" data-translate-key="participant">Participante</div>
+                        <p data-translate-key="hackathonDescription">Participação no Hackathon da UVV desenvolvendo solução tecnológica inovadora em equipe, aplicando conhecimentos em React, Node.js e IA.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">IA</span>
+                            <span class="tech-tag">Trabalho em Equipe</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Campus Party São Paulo</div>
+                            <div class="timeline-date">2024</div>
+                        </div>
+                        <div class="timeline-subtitle" data-translate-key="participant">Participante</div>
+                        <p data-translate-key="campusPartyDescription">Participação no maior evento de tecnologia e inovação do mundo, com imersão em tendências tecnológicas, palestras sobre IA, segurança cibernética e networking com profissionais da área.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag" data-translate-key="tagInnovation">Inovação</span>
+                            <span class="tech-tag">Networking</span>
+                            <span class="tech-tag">Tendências Tech</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Base27 - Hub de Inovação</div>
+                            <div class="timeline-date">2024</div>
+                        </div>
+                        <div class="timeline-subtitle" data-translate-key="base27Subtitle">Projeto Selecionado para Apresentação</div>
+                        <p data-translate-key="base27Description">Selecionado para apresentar projeto inovador na Base27, hub de inovação e empreendedorismo no Espírito Santo. Desenvolvimento de protótipos e interfaces utilizando Figma para validação de conceitos.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Figma</span>
+                            <span class="tech-tag" data-translate-key="tagInnovation">Inovação</span>
+                            <span class="tech-tag" data-translate-key="tagEntrepreneurship">Empreendedorismo</span>
+                            <span class="tech-tag">UI/UX Design</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2 class="card-title"><i class="fas fa-code"></i> <span data-translate-key="projectsTitle">Projetos em Destaque</span></h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-title" data-translate-key="project1Title">Página de Captura "TechLaunch"</div>
+                        <div class="project-description" data-translate-key="project1Desc">Uma landing page moderna e responsiva para um produto de tecnologia fictício. Foco em layout com Flexbox/Grid, design limpo e animações sutis em CSS.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Design Responsivo</span>
+                        </div>
+                        <button class="view-project-btn" data-project="techlaunch" data-translate-key="viewProject">Ver Projeto</button>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title" data-translate-key="project2Title">Calculadora Web</div>
+                        <div class="project-description" data-translate-key="project2Desc">Uma calculadora funcional construída com JavaScript puro. O projeto envolve manipulação do DOM, lógica de eventos e gerenciamento de estado das operações.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">JavaScript (ES6+)</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS Grid</span>
+                        </div>
+                        <button class="view-project-btn" data-project="calculator" data-translate-key="viewProject">Ver Projeto</button>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title" data-translate-key="project3Title">Landing Page Barber+</div>
+                        <div class="project-description" data-translate-key="project3Desc">Página de vendas completa e interativa para um SaaS de gestão de barbearias. Desenvolvida com HTML, CSS moderno e JavaScript, incluindo gráficos e animações.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">UI/UX Design</span>
+                        </div>
+                        <button class="view-project-btn" data-project="barberplus" data-translate-key="viewProject">Ver Projeto</button>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-title" data-translate-key="project4Title">Currículo Virtual Interativo</div>
+                        <div class="project-description" data-translate-key="project4Desc">Um portfólio web de página única desenvolvido com HTML, CSS e JavaScript para apresentar minhas habilidades e experiências de forma dinâmica.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <button class="view-project-btn" data-project="virtualresume" data-translate-key="viewProject">Ver Projeto</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para o Currículo Virtual -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-translate-key="project4Title">Currículo Virtual Interativo</h2>
+                <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="projectFrame" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5527997666427" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Fale comigo no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
